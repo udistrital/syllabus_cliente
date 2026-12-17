@@ -2,7 +2,12 @@ import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { RequestManager } from '../services/requestManager';
-import { AsignarRequest, TransicionRequest } from 'src/app/@core/models/flujo';
+import {
+  AsignarRequest,
+  AsignarPropuestaRequest,
+  CrearPropuestaRequest,
+  TransicionRequest,
+} from 'src/app/@core/models/flujo';
 
 @Injectable({
   providedIn: 'root',
@@ -37,6 +42,30 @@ export class FlujoService {
 
   asignar(payload: AsignarRequest) {
     return this.request.post(environment.SYLLABUS_MID, 'flujo/asignar', payload);
+  }
+
+  // Crea una propuesta (espacio aún inexistente en Académica) con su
+  // caracterización manual, sin asignación. Pre-flujo: el documento no tiene
+  // estado y no entra al proceso de aprobación.
+  crearPropuesta(payload: CrearPropuestaRequest) {
+    return this.request.post(environment.SYLLABUS_MID, 'flujo/crear-propuesta', payload);
+  }
+
+  // Asigna una propuesta existente a un docente (pre-flujo).
+  asignarPropuesta(id: string, payload: AsignarPropuestaRequest) {
+    return this.request.putSinId(
+      environment.SYLLABUS_MID,
+      `flujo/propuesta/${id}/asignar`,
+      payload
+    );
+  }
+
+  // Propuestas (pre-flujo) asignadas al docente identificado por documento.
+  misPropuestas(documento: string) {
+    return this.request.get(
+      environment.SYLLABUS_MID,
+      `flujo/mis-propuestas?documento=${encodeURIComponent(documento)}`
+    );
   }
 
   misAsignaciones(documento: string) {

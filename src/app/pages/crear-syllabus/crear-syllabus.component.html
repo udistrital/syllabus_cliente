@@ -127,15 +127,97 @@
             <form [formGroup]="formPropuesta" *ngIf="modoPropuesta" class="pfa-matriz-ayuda-form">
               <p class="nota-ayuda">
                 {{ 'CREAR_SYLLABUS.propuesta_ayuda' | translate }}
+                Diligencie la caracterización del espacio: reemplaza la tabla
+                que en los syllabus oficiales se llena desde Académica y puede
+                corregirse en cualquier momento.
               </p>
-              <mat-form-field class="form-field" appearance="fill">
-                <mat-label>{{ 'CREAR_SYLLABUS.propuesta_nombre' | translate }}</mat-label>
-                <input matInput formControlName="propuesta_nombre" type="text" />
-              </mat-form-field>
-              <mat-form-field class="form-field" appearance="fill">
-                <mat-label>{{ 'CREAR_SYLLABUS.propuesta_creditos' | translate }}</mat-label>
-                <input matInput formControlName="propuesta_creditos" type="number" min="1" />
-              </mat-form-field>
+
+              <table class="mat-table table-casillas table-casillas--compact">
+                <tr class="mat-row">
+                  <td class="mat-cell casilla-header">Código del espacio académico</td>
+                  <td class="mat-cell casilla-valor" colspan="6">
+                    Por asignar (el espacio aún no existe en Académica)
+                  </td>
+                </tr>
+                <tr class="mat-row">
+                  <td class="mat-cell casilla-header">Nombre de la asignatura</td>
+                  <td class="mat-cell casilla-valor" colspan="6">
+                    <mat-form-field class="form-field" appearance="fill">
+                      <input matInput formControlName="propuesta_nombre" type="text" />
+                    </mat-form-field>
+                  </td>
+                </tr>
+                <tr class="mat-row">
+                  <td class="mat-cell casilla-header">Número de créditos académicos</td>
+                  <td class="mat-cell casilla-valor" colspan="6">
+                    <mat-form-field class="form-field form-field--corto" appearance="fill">
+                      <input matInput formControlName="propuesta_creditos" type="number" min="1" />
+                    </mat-form-field>
+                  </td>
+                </tr>
+                <tr class="mat-row">
+                  <td class="mat-cell casilla-header">Distribución horas de trabajo</td>
+                  <td class="mat-cell casilla-valor">
+                    <mat-form-field class="form-field--corto" appearance="fill">
+                      <mat-label>HTD</mat-label>
+                      <input matInput formControlName="propuesta_htd" type="number" min="0" />
+                    </mat-form-field>
+                  </td>
+                  <td class="mat-cell casilla-valor">
+                    <mat-form-field class="form-field--corto" appearance="fill">
+                      <mat-label>HTC</mat-label>
+                      <input matInput formControlName="propuesta_htc" type="number" min="0" />
+                    </mat-form-field>
+                  </td>
+                  <td class="mat-cell casilla-valor">
+                    <mat-form-field class="form-field--corto" appearance="fill">
+                      <mat-label>HTA</mat-label>
+                      <input matInput formControlName="propuesta_hta" type="number" min="0" />
+                    </mat-form-field>
+                  </td>
+                </tr>
+                <tr class="mat-row">
+                  <td class="mat-cell casilla-header">Tipo de espacio académico</td>
+                  <td class="mat-cell casilla-valor" colspan="6">
+                    <mat-button-toggle-group formControlName="propuesta_tipo" aria-label="Tipo de espacio">
+                      <mat-button-toggle value="ASIGNATURA">Asignatura</mat-button-toggle>
+                      <mat-button-toggle value="CATEDRA">Cátedra</mat-button-toggle>
+                    </mat-button-toggle-group>
+                  </td>
+                </tr>
+                <tr class="mat-row">
+                  <td class="mat-cell casilla-header">Clasificación</td>
+                  <td class="mat-cell casilla-valor" colspan="6">
+                    <mat-form-field class="form-field" appearance="fill">
+                      <input matInput formControlName="propuesta_clasificacion" type="text" />
+                    </mat-form-field>
+                  </td>
+                </tr>
+                <tr class="mat-row">
+                  <td class="mat-cell casilla-header">Área de formación</td>
+                  <td class="mat-cell casilla-valor" colspan="6">
+                    <mat-form-field class="form-field" appearance="fill">
+                      <input matInput formControlName="propuesta_area_formacion" type="text" />
+                    </mat-form-field>
+                  </td>
+                </tr>
+                <tr class="mat-row">
+                  <td class="mat-cell casilla-header">Modalidad</td>
+                  <td class="mat-cell casilla-valor" colspan="6">
+                    <mat-form-field class="form-field" appearance="fill">
+                      <input matInput formControlName="propuesta_modalidad" type="text" />
+                    </mat-form-field>
+                  </td>
+                </tr>
+                <tr class="mat-row">
+                  <td class="mat-cell casilla-header">Carácter del espacio</td>
+                  <td class="mat-cell casilla-valor" colspan="6">
+                    <mat-form-field class="form-field" appearance="fill">
+                      <input matInput formControlName="propuesta_caracter" type="text" />
+                    </mat-form-field>
+                  </td>
+                </tr>
+              </table>
             </form>
 
             <div class="idiomas-block">
