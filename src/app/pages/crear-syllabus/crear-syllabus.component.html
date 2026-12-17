@@ -751,6 +751,10 @@
                   </mat-form-field>
                 </div>
 
+                <p class="nota-ayuda" *ngIf="!flujoMode && !modoPropuesta">
+                  El peso máximo del archivo a adjuntar es de 2 MB.
+                </p>
+
                 <p class="flow-banner-note" *ngIf="flujoMode">
                   {{ 'CREAR_SYLLABUS.seguimiento_nota_flujo' | translate }}
                 </p>
