@@ -87,3 +87,21 @@ td.mat-cell {
   color: #ffffff;
   background-color: #6c757d;
 }
+
+// Contenido del listado de espacios
+td.mat-column-semestre {
+  text-align: center;
+  width: 160px;
+}
+td.mat-column-espacio {
+  text-align: left;
+  // Separación del texto respecto al borde, en unidades relativas a la
+  // tipografía del proyecto (2rem ≈ 32px con fuente base de 16px).
+  padding-left: 2rem;
+}
+
+// Campo de búsqueda del listado de espacios
+.filtro-espacios mat-form-field {
+  width: 420px;
+  max-width: 100%;
+}

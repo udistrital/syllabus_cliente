@@ -21,6 +21,10 @@ export class MisAsignacionesComponent implements OnInit {
   documento = '';
   asignaciones: any[] = [];
   columnas: string[] = ['espacio', 'estado', 'fecha_limite', 'motivo', 'acciones'];
+  // Pestaña de propuestas pre-flujo: espacios que aún no existen en Académica.
+  cargandoPropuestas = true;
+  propuestas: any[] = [];
+  columnasPropuestas: string[] = ['nombre', 'creditos', 'fecha_limite', 'acciones'];
 
   readonly estadoLabel = estadoLabel;
   readonly fechaCorta = fechaCorta;
@@ -48,6 +52,7 @@ export class MisAsignacionesComponent implements OnInit {
         this.documento = this.resolverDocumento();
         this.flujoService.setDocumento(this.documento);
         this.cargar();
+        this.cargarPropuestas();
       });
   }
 
@@ -108,6 +113,44 @@ export class MisAsignacionesComponent implements OnInit {
         <p><strong>Docente asignado:</strong> ${draft.flujo?.asignado_a_documento || 'N/D'}</p>
       `,
     });
+  }
+
+  // Propuestas pre-flujo asignadas al docente: no tienen estado ni proceso
+  // de aprobación; se editan en sitio desde el editor en modo propuesta.
+  private cargarPropuestas(): void {
+    this.cargandoPropuestas = true;
+    this.flujoService.misPropuestas(this.documento).subscribe({
+      next: (res: any) => {
+        const data = res && res.Success ? res.Data : [];
+        this.propuestas = Array.isArray(data) ? data : [];
+        this.cargandoPropuestas = false;
+      },
+      error: () => {
+        this.propuestas = [];
+        this.cargandoPropuestas = false;
+      },
+    });
+  }
+
+  editarPropuesta(propuesta: any): void {
+    this.syllabusService.setContextoDesdeBorrador(propuesta);
+    this.syllabusService.setModoPropuesta(true);
+    this.syllabusService.setisNew(false);
+    this.syllabusService.setSyllabus(propuesta);
+    this.router.navigate(['/crear_syllabus'], { skipLocationChange: true });
+  }
+
+  verPdfPropuesta(propuesta: any): void {
+    this.syllabusService.setContextoDesdeBorrador(propuesta);
+    this.syllabusService.setSyllabus(propuesta);
+    const dialogRef = this.dialog.open(VisualizarSyllabusComponent, {
+      width: '80vw',
+      height: '90vh',
+      maxWidth: '96vw',
+      maxHeight: '94vh',
+      panelClass: 'sga-modal-panel',
+    });
+    dialogRef.componentInstance.Syllabus = propuesta;
   }
 
   regresar(): void {

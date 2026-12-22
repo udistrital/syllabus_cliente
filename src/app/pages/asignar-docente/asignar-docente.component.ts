@@ -6,7 +6,7 @@ import { Subject, takeUntil } from 'rxjs';
 import Swal from 'sweetalert2/dist/sweetalert2';
 import * as moment from 'moment';
 import { FlujoService } from '../services/flujo.service';
-import { AsignarRequest } from 'src/app/@core/models/flujo';
+import { AsignarRequest, AsignarPropuestaRequest } from 'src/app/@core/models/flujo';
 
 export interface AsignarDocenteData {
   documento?: string;
@@ -16,6 +16,9 @@ export interface AsignarDocenteData {
   espacio_academico_id?: number;
   proyecto_curricular_ids?: number[];
   plan_estudios_ids?: number[];
+  // Modo propuesta pre-flujo: asigna la propuesta indicada (por _id) a un
+  // docente, sin crear versión ni estado.
+  propuestaId?: string;
 }
 
 @Component({
@@ -69,6 +72,10 @@ export class AsignarDocenteComponent implements OnInit, OnDestroy {
     return !!this.data.syllabus_code;
   }
 
+  get esPropuesta(): boolean {
+    return !!this.data.propuestaId;
+  }
+
   get esReasignacion(): boolean {
     return this.data.mode === 'reasignar' && !!this.data.code;
   }
@@ -76,6 +83,9 @@ export class AsignarDocenteComponent implements OnInit, OnDestroy {
   get titulo(): string {
     if (this.esReasignacion) {
       return 'Reasignar docente de la propuesta';
+    }
+    if (this.esPropuesta) {
+      return 'Asignar propuesta a docente';
     }
     return this.esSyllabusExistente ? 'Asignar edición del Syllabus' : 'Asignar creación del Syllabus';
   }
@@ -136,6 +146,46 @@ export class AsignarDocenteComponent implements OnInit, OnDestroy {
       return;
     }
     const fecha = this.form.get('fecha_limite')?.value;
+
+    // Modo propuesta pre-flujo: asigna la propuesta existente sin crear
+    // versión ni estado (bloque "asignacion", fuera del flujo oficial).
+    if (this.esPropuesta) {
+      const payloadPropuesta: AsignarPropuestaRequest = {
+        documento: this.data.documento,
+        documento_docente: this.documentoActual,
+        fecha_limite: moment(fecha).format('YYYY-MM-DD'),
+        observacion: this.form.get('observacion')?.value,
+      };
+      this.asignando = true;
+      this.flujoService.asignarPropuesta(this.data.propuestaId!, payloadPropuesta).subscribe({
+        next: (res: any) => {
+          this.asignando = false;
+          if (res && res.Success) {
+            Swal.fire({ icon: 'success', title: 'Propuesta asignada al docente' });
+            this.dialogRef.close(true);
+          } else {
+            Swal.fire({
+              icon: 'error',
+              title: 'No se pudo asignar la propuesta',
+              text: (res && res.Message) || 'Intente nuevamente.',
+            });
+          }
+        },
+        error: (err) => {
+          this.asignando = false;
+          const yaAsignada = err?.status === 409;
+          Swal.fire({
+            icon: yaAsignada ? 'warning' : 'error',
+            title: yaAsignada
+              ? 'La propuesta ya tiene docente asignado'
+              : 'No se pudo asignar la propuesta',
+            text: this.mensajeError(err),
+          });
+        },
+      });
+      return;
+    }
+
     const payload: AsignarRequest = {
       documento: this.data.documento,
       documento_docente: this.form.get('documento_docente')?.value,

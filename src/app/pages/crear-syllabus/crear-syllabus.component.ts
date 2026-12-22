@@ -180,13 +180,21 @@ export class CrearSyllabusComponent implements OnInit {
     }
 
     // Datos de identificación de la propuesta: solo aplican en modo propuesta.
+    // La caracterización es editable por el coordinador y por el docente
+    // asignado: equivale a la tabla que en los syllabus oficiales llena
+    // Académica, aquí diligenciada manualmente porque el espacio no existe.
     const esPropuesta = this.modoPropuesta;
-    const nombrePropuesta = esPropuesta && !this.isNew && this.Syllabus.propuesta_nombre
-      ? this.Syllabus.propuesta_nombre
-      : '';
-    const creditosPropuesta = esPropuesta && !this.isNew && this.Syllabus.propuesta_creditos
-      ? this.Syllabus.propuesta_creditos
-      : null;
+    const propuestaGuardada = esPropuesta && !this.isNew ? this.Syllabus : null;
+    const nombrePropuesta = propuestaGuardada?.propuesta_nombre || '';
+    const creditosPropuesta = propuestaGuardada?.propuesta_creditos ?? null;
+    const htdPropuesta = propuestaGuardada?.propuesta_htd ?? null;
+    const htcPropuesta = propuestaGuardada?.propuesta_htc ?? null;
+    const htaPropuesta = propuestaGuardada?.propuesta_hta ?? null;
+    const tipoPropuesta = propuestaGuardada?.propuesta_tipo || 'ASIGNATURA';
+    const clasificacionPropuesta = propuestaGuardada?.propuesta_clasificacion || '';
+    const areaFormacionPropuesta = propuestaGuardada?.propuesta_area_formacion || '';
+    const modalidadPropuesta = propuestaGuardada?.propuesta_modalidad || '';
+    const caracterPropuesta = propuestaGuardada?.propuesta_caracter || '';
 
     this.formPropuesta = this._formBuilder.group({
       propuesta_nombre: [
@@ -196,6 +204,35 @@ export class CrearSyllabusComponent implements OnInit {
       propuesta_creditos: [
         creditosPropuesta,
         esPropuesta ? [Validators.required, Validators.min(1)] : [],
+      ],
+      propuesta_htd: [
+        htdPropuesta,
+        esPropuesta ? [Validators.required, Validators.min(0)] : [],
+      ],
+      propuesta_htc: [
+        htcPropuesta,
+        esPropuesta ? [Validators.required, Validators.min(0)] : [],
+      ],
+      propuesta_hta: [
+        htaPropuesta,
+        esPropuesta ? [Validators.required, Validators.min(0)] : [],
+      ],
+      propuesta_tipo: [tipoPropuesta, esPropuesta ? [Validators.required] : []],
+      propuesta_clasificacion: [
+        clasificacionPropuesta,
+        esPropuesta ? [Validators.required, EmptySpaceValidator.noEmptySpaceAllowed] : [],
+      ],
+      propuesta_area_formacion: [
+        areaFormacionPropuesta,
+        esPropuesta ? [Validators.required, EmptySpaceValidator.noEmptySpaceAllowed] : [],
+      ],
+      propuesta_modalidad: [
+        modalidadPropuesta,
+        esPropuesta ? [Validators.required, EmptySpaceValidator.noEmptySpaceAllowed] : [],
+      ],
+      propuesta_caracter: [
+        caracterPropuesta,
+        esPropuesta ? [Validators.required, EmptySpaceValidator.noEmptySpaceAllowed] : [],
       ],
     });
 
@@ -685,10 +722,19 @@ export class CrearSyllabusComponent implements OnInit {
 
     if (this.modoPropuesta) {
       // La propuesta se registra sin espacio académico asociado y sin publicar,
-      // con los datos de identificación capturados por el coordinador.
+      // con la caracterización capturada manualmente (editable por el
+      // coordinador y por el docente asignado).
       aplicarDatosPropuesta(syllabus, {
         nombre: this.formPropuesta.get('propuesta_nombre')?.value ?? '',
         creditos: this.formPropuesta.get('propuesta_creditos')?.value ?? null,
+        htd: this.formPropuesta.get('propuesta_htd')?.value ?? null,
+        htc: this.formPropuesta.get('propuesta_htc')?.value ?? null,
+        hta: this.formPropuesta.get('propuesta_hta')?.value ?? null,
+        tipo: this.formPropuesta.get('propuesta_tipo')?.value || 'ASIGNATURA',
+        clasificacion: this.formPropuesta.get('propuesta_clasificacion')?.value ?? '',
+        areaFormacion: this.formPropuesta.get('propuesta_area_formacion')?.value ?? '',
+        modalidad: this.formPropuesta.get('propuesta_modalidad')?.value ?? '',
+        caracter: this.formPropuesta.get('propuesta_caracter')?.value ?? '',
       });
     } else {
       syllabus.espacio_academico_id = Number(this.EspacioAcademico.asi_cod);

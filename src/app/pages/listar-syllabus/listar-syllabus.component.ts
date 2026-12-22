@@ -16,6 +16,7 @@ import { VisualizarSyllabusComponent } from '../visualizar-syllabus/visualizar-s
 import { AsignarDocenteComponent } from '../asignar-docente/asignar-docente.component';
 import { FlujoService } from '../services/flujo.service';
 import { UserService } from '../services/userService';
+import { CrearPropuestaComponent } from '../crear-propuesta/crear-propuesta.component';
 import { estadoLabel, fechaCorta } from 'src/app/@core/utils/flujo.helpers';
 // @ts-ignore
 import Swal from 'sweetalert2/dist/sweetalert2';
@@ -104,7 +105,7 @@ export class ListarSyllabusComponent implements OnInit {
   propuestasCargadas: boolean = false;
   codigoProyectoPropuestas?: string;
   private propuestasRequestId = 0;
-  columnasPropuestas: string[] = ['nombre', 'creditos', 'fecha', 'acciones'];
+  columnasPropuestas: string[] = ['nombre', 'creditos', 'asignada', 'fecha', 'acciones'];
 
   readonly estadoLabel = estadoLabel;
   readonly fechaCorta = fechaCorta;
@@ -206,14 +207,46 @@ export class ListarSyllabusComponent implements OnInit {
 
   /**
    * Crea una propuesta de syllabus para un espacio académico que todavía no
-   * existe: se conserva el contexto del programa y del plan de estudios
-   * seleccionados y se abre el editor en modo propuesta.
+   * existe: solo la caracterización básica del espacio. La asignación a un
+   * docente se decide después desde el listado de propuestas.
    */
   crearPropuesta(): void {
-    this.syllabusService.setModoPropuesta(true);
-    this.syllabusService.setisNew(true);
-    this.syllabusService.setSyllabus(new Syllabus());
-    this.router.navigate(['/crear_syllabus'], { skipLocationChange: true });
+    const dialogRef = this.dialog.open(CrearPropuestaComponent, {
+      width: '560px',
+      maxWidth: '94vw',
+      panelClass: 'sga-modal-panel',
+      data: {
+        documento: this.flujoService.getDocumento(),
+        proyecto_curricular_ids: [Number(this.PlanEstudio?.pen_cra_cod)],
+        plan_estudios_ids: [Number(this.PlanEstudio?.pen_nro)],
+      },
+    });
+    dialogRef.afterClosed().subscribe((creada) => {
+      if (creada) {
+        this.cargarPropuestas();
+      }
+    });
+  }
+
+  /**
+   * Asigna una propuesta existente a un docente (pre-flujo): mismo diálogo e
+   * ícono que el flujo oficial, pero sin crear versión ni estado.
+   */
+  asignarDocentePropuesta(propuesta: any): void {
+    const dialogRef = this.dialog.open(AsignarDocenteComponent, {
+      width: '560px',
+      maxWidth: '94vw',
+      panelClass: 'sga-modal-panel',
+      data: {
+        documento: this.flujoService.getDocumento(),
+        propuestaId: propuesta._id,
+      },
+    });
+    dialogRef.afterClosed().subscribe((asignada) => {
+      if (asignada) {
+        this.cargarPropuestas();
+      }
+    });
   }
 
   /**

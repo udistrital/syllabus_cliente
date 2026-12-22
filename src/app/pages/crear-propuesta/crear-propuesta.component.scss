@@ -1,0 +1,72 @@
+.sga-modal {
+  padding: 0;
+}
+
+.sga-modal-title {
+  padding: 16px 24px 0;
+  font-weight: 600;
+}
+
+.seccion-titulo {
+  margin: 8px 0 4px;
+  font-weight: 600;
+}
+
+.docente-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.docente-row .form-field {
+  flex: 1;
+}
+
+.docente-nombre {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: -8px 0 8px;
+  color: #3f51b5;
+  font-weight: 500;
+}
+
+.docente-hint {
+  margin: -8px 0 8px;
+  color: rgba(0, 0, 0, 0.6);
+  font-size: 12px;
+}
+
+.fila-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 12px;
+}
+
+.fila-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0 12px;
+}
+
+.tipo-toggle {
+  display: flex;
+  align-items: center;
+  padding: 8px 0 20px;
+}
+
+.form-field {
+  width: 100%;
+}
+
+.stack-md {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 600px) {
+  .fila-2,
+  .fila-3 {
+    grid-template-columns: 1fr;
+  }
+}

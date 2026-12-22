@@ -42,6 +42,8 @@
     "propuestas_titulo": "Syllabus proposals",
     "propuestas_ayuda": "Proposals for academic spaces that do not exist in Académica yet.",
     "propuestas_crear": "Create syllabus proposal",
+    "propuestas_columna_asignada": "Assignment",
+    "propuestas_asignada_a": "Assigned to",
     "propuestas_columna_nombre": "Course name",
     "propuestas_columna_creditos": "Credits",
     "propuestas_columna_fecha": "Created on",

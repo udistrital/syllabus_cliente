@@ -40,6 +40,47 @@ export interface AsignarRequest {
   observacion?: string;
 }
 
+// Asignación pre-flujo de una propuesta de syllabus a un docente. Vive en un
+// bloque propio ("asignacion"), separado del campo "flujo" del proceso oficial
+// de aprobación, y no define estado: la propuesta nunca entra al flujo.
+export interface AsignacionPropuesta {
+  asignado_a?: number;
+  asignado_a_documento?: string;
+  asignado_por?: number;
+  asignado_por_documento?: string;
+  fecha_asignacion?: string;
+  fecha_limite?: string;
+  observacion?: string;
+}
+
+// Cuerpo de POST /flujo/crear-propuesta: crea la propuesta con su
+// caracterización manual, sin asignación (la asignación se decide después
+// desde el listado). Pre-flujo: el documento no tiene estado.
+export interface CrearPropuestaRequest {
+  documento?: string;
+  propuesta_nombre: string;
+  propuesta_creditos: number;
+  propuesta_htd: number;
+  propuesta_htc: number;
+  propuesta_hta: number;
+  propuesta_tipo: string;
+  propuesta_clasificacion: string;
+  propuesta_area_formacion: string;
+  propuesta_modalidad: string;
+  propuesta_caracter: string;
+  proyecto_curricular_ids: number[];
+  plan_estudios_ids: number[];
+}
+
+// Cuerpo de PUT /flujo/propuesta/{id}/asignar: asigna una propuesta
+// existente a un docente (pre-flujo, sin estado).
+export interface AsignarPropuestaRequest {
+  documento?: string;
+  documento_docente: string;
+  fecha_limite: string;
+  observacion?: string;
+}
+
 export interface TransicionRequest {
   documento?: string;
   observacion?: string;

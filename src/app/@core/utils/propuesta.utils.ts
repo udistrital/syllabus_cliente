@@ -16,9 +16,20 @@ export type ContenidoImportable = Pick<
 >;
 
 // Datos de identificación que se registran en una propuesta de syllabus.
+// Equivale a la caracterización que en los syllabus oficiales llega desde
+// Académica; aquí la diligencia manualmente el coordinador (y puede ser
+// corregida después por él o por el docente asignado).
 export interface DatosPropuesta {
   nombre: string;
   creditos: number | null;
+  htd?: number | null;
+  htc?: number | null;
+  hta?: number | null;
+  tipo?: string;
+  clasificacion?: string;
+  areaFormacion?: string;
+  modalidad?: string;
+  caracter?: string;
 }
 
 // Indica si un documento de syllabus es una propuesta, es decir, si fue
@@ -37,6 +48,14 @@ export function aplicarDatosPropuesta(syllabus: any, datos: DatosPropuesta): any
   syllabus.es_propuesta = true;
   syllabus.propuesta_nombre = datos.nombre ?? '';
   syllabus.propuesta_creditos = datos.creditos ?? null;
+  syllabus.propuesta_htd = datos.htd ?? null;
+  syllabus.propuesta_htc = datos.htc ?? null;
+  syllabus.propuesta_hta = datos.hta ?? null;
+  syllabus.propuesta_tipo = datos.tipo || 'ASIGNATURA';
+  syllabus.propuesta_clasificacion = datos.clasificacion ?? '';
+  syllabus.propuesta_area_formacion = datos.areaFormacion ?? '';
+  syllabus.propuesta_modalidad = datos.modalidad ?? '';
+  syllabus.propuesta_caracter = datos.caracter ?? '';
   return syllabus;
 }
 
