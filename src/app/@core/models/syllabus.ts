@@ -1,4 +1,4 @@
-import { EstadoSyllabus, Flujo } from './flujo';
+import { EstadoSyllabus, Flujo, AsignacionPropuesta } from './flujo';
 
 export class Syllabus {
   _id: string
@@ -32,6 +32,18 @@ export class Syllabus {
   es_propuesta?: boolean
   propuesta_nombre?: string
   propuesta_creditos?: number
+  // Caracterización del espacio diligenciada manualmente (equivale a la tabla
+  // que en los syllabus oficiales se llena desde Académica).
+  propuesta_htd?: number
+  propuesta_htc?: number
+  propuesta_hta?: number
+  propuesta_tipo?: string
+  propuesta_clasificacion?: string
+  propuesta_area_formacion?: string
+  propuesta_modalidad?: string
+  propuesta_caracter?: string
+  // Asignación pre-flujo a un docente (bloque separado del campo flujo).
+  asignacion?: AsignacionPropuesta
 }
 
 // Forma de registro de los propósitos de formación y de aprendizaje.

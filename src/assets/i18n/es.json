@@ -42,6 +42,8 @@
     "propuestas_titulo": "Propuestas de syllabus",
     "propuestas_ayuda": "Propuestas para espacios académicos que todavía no existen en Académica.",
     "propuestas_crear": "Crear propuesta de syllabus",
+    "propuestas_columna_asignada": "Asignación",
+    "propuestas_asignada_a": "Asignada a",
     "propuestas_columna_nombre": "Nombre de la asignatura",
     "propuestas_columna_creditos": "Créditos",
     "propuestas_columna_fecha": "Fecha de creación",
